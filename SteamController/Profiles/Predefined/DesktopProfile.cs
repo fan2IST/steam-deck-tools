@@ -42,7 +42,14 @@ namespace SteamController.Profiles.Predefined
             if (!c.KeyboardMouseValid)
             {
                 // Failed to acquire secure context
-                // Enable emergency Lizard
+                // Enable emergency Lizard.
+                //
+                // This is the one place upstream deliberately turns Lizard ON:
+                // without a secure input context the desktop profile cannot
+                // synthesise input, so it falls back to letting the firmware do
+                // it. That is correct for the desktop - but the flag then stays
+                // on, and a later switch into an emulating profile inherits it.
+                // LizardGuard exists so X360/DS4 can detect and override it.
                 c.Steam.LizardButtons = true;
                 c.Steam.LizardMouse = true;
             }

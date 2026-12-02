@@ -45,6 +45,9 @@ namespace SteamController.Devices
             using (neptuneDevice) { }
             neptuneDevice = new hidapi.HidDevice(VendorID, ProductID, 64);
             neptuneDevice.OpenDevice();
+
+            // A fresh handle starts from an unknown firmware state.
+            LizardGuard.Reset();
         }
 
         internal void Fail(bool immediately = false)

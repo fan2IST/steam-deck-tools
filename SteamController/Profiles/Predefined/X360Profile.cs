@@ -1,4 +1,5 @@
 using Nefarius.ViGEm.Client.Targets.Xbox360;
+using SteamController.Devices;
 using SteamController.ProfilesSettings;
 
 namespace SteamController.Profiles.Predefined
@@ -44,8 +45,18 @@ namespace SteamController.Profiles.Predefined
 
         public override Status Run(Context context)
         {
+            // Emulating an Xbox 360 pad means the game must not also see the
+            // firmware's own keyboard/mouse stream. Setting the flag is not
+            // enough: the desktop profile turns Lizard back on every frame it
+            // runs, and SteamController only re-sends the disable report on
+            // change or every 250 ms. Force it here so switching into X360 mode
+            // silences the firmware immediately, before the game reads input.
             context.Steam.LizardButtons = false;
             context.Steam.LizardMouse = SettingsDebug.Default.LizardMouse;
+
+            if (LizardGuard.NeedsReassert(true, !SettingsDebug.Default.LizardMouse))
+                context.Steam.ForceLizardOff(SettingsDebug.Default.LizardMouse);
+
             context.X360.Connected = true;
 
             // Controls

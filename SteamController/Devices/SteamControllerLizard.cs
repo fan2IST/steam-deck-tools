@@ -41,6 +41,8 @@ namespace SteamController.Devices
                 byte[] data = new byte[] { 0x87, 0x03, 0x08, 0x07 };
                 neptuneDevice.RequestFeatureReport(data);
             }
+
+            LizardGuard.Record(LizardGuard.ButtonEmulationActive, LizardMouse);
         }
 
         private void UpdateLizardButtons()
@@ -67,6 +69,48 @@ namespace SteamController.Devices
                 //Disable keyboard/mouse button emulation
                 byte[] data = new byte[] { 0x81, 0x00 };
                 neptuneDevice.RequestFeatureReport(data);
+            }
+
+            // Remember what the firmware was just told, so a profile that
+            // emulates a controller can tell whether Lizard is really off.
+            LizardGuard.Record(LizardButtons, LizardGuard.MouseEmulationActive);
+        }
+
+        /// <summary>
+        /// Send the disable reports right now instead of waiting for the next
+        /// refresh tick.
+        ///
+        /// Called when a profile that emulates a controller takes over: at that
+        /// moment the firmware must already be quiet, because the first frames
+        /// after the switch are exactly when a stray key press leaks through to
+        /// the game. The regular per-frame update keeps it off afterwards.
+        /// </summary>
+        internal void ForceLizardOff(bool keepMouse)
+        {
+            try
+            {
+                //Disable keyboard/mouse button emulation
+                neptuneDevice.RequestFeatureReport(new byte[] { 0x81, 0x00 });
+                savedLizardButtons = false;
+                lizardButtonUpdated = DateTime.Now;
+
+                if (!keepMouse)
+                {
+                    //Disable mouse emulation
+                    neptuneDevice.RequestFeatureReport(new byte[] { 0x87, 0x03, 0x08, 0x07 });
+                    savedLizardMouse = false;
+                    lizardMouseUpdated = DateTime.Now;
+                }
+
+                LizardGuard.Record(false, keepMouse);
+            }
+            catch (hidapi.HidDeviceInvalidException)
+            {
+                // Steam may have taken the device; the next tick will retry.
+            }
+            catch (Exception e)
+            {
+                TraceException("STEAM", "ForceLizardOff", e);
             }
         }
     }

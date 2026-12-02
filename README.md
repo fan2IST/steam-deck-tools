@@ -1,3 +1,8 @@
+﻿> **This is a bug-fix fork.**
+> Upstream: [ayufan/steam-deck-tools](https://github.com/ayufan/steam-deck-tools).
+> This copy carries a small number of targeted fixes only 鈥?it is not a
+> redistribution and adds no features. See [README_FORK.md](README_FORK.md)
+> for exactly what changed and why.
 # (Windows) Steam Deck Tools
 
 [![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/ayufan/steam-deck-tools?label=stable&style=flat-square)](https://github.com/ayufan/steam-deck-tools/releases/latest)
@@ -47,7 +52,7 @@ Join Us for help or chat. We are at [Official WindowsOnDeck](https://discord.gg/
 
 ## Author
 
-Kamil Trzciński, 2022-2024
+Kamil Trzci艅ski, 2022-2024
 
 Steam Deck Tools is not affiliated with Valve, Steam, or any of their partners.
 
@@ -56,3 +61,4 @@ Steam Deck Tools is not affiliated with Valve, Steam, or any of their partners.
 [Creative Commons Attribution-NonCommercial-ShareAlike (CC-BY-NC-SA)](http://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 Free for personal use. Contact me in other cases (`ayufan@ayufan.eu`).
+
