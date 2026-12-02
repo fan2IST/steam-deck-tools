@@ -167,7 +167,7 @@ namespace CommonHelpers
             {
                 if (!runOnceMutex.WaitOne(runOnceTimeout))
                 {
-                    Fatal(title, "Run many times", false);
+                    Fatal(title, Localization.T("Run many times", "\u5df2\u6709\u4e00\u4e2a\u5b9e\u4f8b\u5728\u8fd0\u884c\uff0c\u8bf7\u4ece\u6258\u76d8\u56fe\u6807\u6253\u5f00\u3002"), false);
                 }
             }
             catch (AbandonedMutexException)

@@ -1,4 +1,4 @@
-﻿using CommonHelpers;
+using CommonHelpers;
 using ExternalHelpers;
 
 namespace FanControl
@@ -56,6 +56,10 @@ namespace FanControl
             }
 
             propertyGrid1.SelectedObject = fanControl;
+            // ---- SteamDeckTools fork: modern flat theme + Chinese UI ----
+            PropertyLocalizer.Install();
+            Themes.Apply(this, WindowsDarkMode.IsDarkModeEnabled);
+            ApplyLocalization();
             propertyGrid1.ExpandAllGridItems();
 
             Microsoft.Win32.SystemEvents.PowerModeChanged += SystemEvents_PowerModeChanged;
@@ -63,11 +67,37 @@ namespace FanControl
             Opacity = 0;
         }
 
+        /// <summary>
+        /// Translate every visible surface of this window. Called once from the
+        /// constructor after the designer has built the control tree.
+        /// </summary>
+        private void ApplyLocalization()
+        {
+            Text = Localization.T("Steam Deck Fan Control") + " v" + Application.ProductVersion.ToString();
+
+            toolStripMenuItem2.Text = Localization.T("Show", "\u663e\u793a");
+            toolStripMenuItemAlwaysOnTopContext.Text = Localization.T("Always on Top", "\u7a97\u53e3\u7f6e\u9876");
+            toolStripMenuItemStartupOnBootContext.Text = Localization.T("Run On Startup", "\u5f00\u673a\u81ea\u52a8\u8fd0\u884c");
+            toolStripMenuItem3.Text = Localization.T("Check for Updates", "\u68c0\u67e5\u66f4\u65b0");
+            toolStripMenuItem1.Text = Localization.T("Exit", "\u9000\u51fa");
+
+            controlToolStripMenuItem.Text = Localization.T("Control", "\u63a7\u5236");
+            toolStripMenuItemAlwaysOnTop.Text = Localization.T("Always on Top", "\u7a97\u53e3\u7f6e\u9876");
+            toolStripMenuItemStartupOnBoot.Text = Localization.T("Run On Startup", "\u5f00\u673a\u81ea\u52a8\u8fd0\u884c");
+            toolStripMenuItem4.Text = Localization.T("Help", "\u5e2e\u52a9");
+            exitToolStripMenuItem.Text = Localization.T("Exit", "\u9000\u51fa");
+
+            label1.Text = Localization.T("This application is highly experimental.",
+                "\u672c\u7a0b\u5e8f\u4ecd\u5c5e\u5b9e\u9a8c\u6027\u529f\u80fd\uff0c\u8bf7\u81ea\u884c\u627f\u62c5\u4f7f\u7528\u98ce\u9669\u3002");
+
+            notifyIcon.Text = Text;
+        }
+
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
             setFanMode(Settings.Default.FanMode, AntiCheatSettings.Default.NotYet);
-            notifyIcon.ShowBalloonTip(3000, Text, "Fan Control Started", ToolTipIcon.Info);
+            notifyIcon.ShowBalloonTip(3000, Text, Localization.T("Fan Control Started", "\u98ce\u6247\u63a7\u5236\u5df2\u542f\u52a8"), ToolTipIcon.Info);
         }
 
         protected override void OnShown(EventArgs e)
@@ -81,8 +111,8 @@ namespace FanControl
         {
             return AntiCheatSettings.Default.AckAntiCheat(
                 Text,
-                "Usage of SteamOS or Max Fan Curve might trigger anti-cheat protection in some games.",
-                "Ensure that you USE DEFAULT FAN when playing games with ANTI-CHEAT PROTECTION.");
+                Localization.T("Usage of SteamOS or Max Fan Curve might trigger anti-cheat protection in some games.", "\u4f7f\u7528 SteamOS \u98ce\u6247\u66f2\u7ebf\u6216\u6700\u5927\u8f6c\u901f\uff0c\u53ef\u80fd\u89e6\u53d1\u90e8\u5206\u6e38\u620f\u7684\u53cd\u4f5c\u5f0a\u4fdd\u62a4\u3002"),
+                Localization.T("Ensure that you USE DEFAULT FAN when playing games with ANTI-CHEAT PROTECTION.", "\u5728\u8fd0\u884c\u5e26\u53cd\u4f5c\u5f0a\u4fdd\u62a4\u7684\u6e38\u620f\u65f6\uff0c\u8bf7\u52a1\u5fc5\u4f7f\u7528\u9ed8\u8ba4\u98ce\u6247\u66f2\u7ebf\u3002"));
         }
 
         private void SystemEvents_PowerModeChanged(object sender, Microsoft.Win32.PowerModeChangedEventArgs e)
