@@ -316,6 +316,37 @@ namespace SteamController.Devices
             return 0;
         }
 
+        /// <summary>
+        /// Normalise a Valve trigger axis into the 0..255 range an Xbox 360
+        /// slider expects.
+        ///
+        /// A trigger reports a signed 16-bit raw value where 0 is released and
+        /// the resting position carries a small positive bias from the hall
+        /// sensor. Handing that straight to Xbox360Slider saturates the byte
+        /// within a few millimetres of travel, which reads as a jumpy trigger
+        /// in X360 mode (the DS4 path already guards this with its own
+        /// threshold test). Rescale through the configured deadzone so the
+        /// first units above rest are the real start of travel.
+        /// </summary>
+        public byte GetTriggerValue(short deadzone)
+        {
+            int raw = Value;
+
+            if (raw <= deadzone)
+                return 0;
+
+            const int span = short.MaxValue;
+            int scaled = (raw - deadzone) * 255 / (span - deadzone);
+
+            if (scaled > 255)
+                scaled = 255;
+            if (scaled < 0)
+                scaled = 0;
+
+            return (byte)scaled;
+        }
+
+
         public double GetDeltaValue(double range, DeltaValueMode mode, short deadzone)
         {
             return GetDeltaValue(-range, range, mode, deadzone);

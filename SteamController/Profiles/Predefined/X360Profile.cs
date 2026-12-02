@@ -96,8 +96,8 @@ namespace SteamController.Profiles.Predefined
             context.X360[Xbox360Button.RightThumb] = context.Steam.BtnRightStickPress;
 
             // Triggers
-            context.X360[Xbox360Slider.LeftTrigger] = context.Steam.LeftTrigger;
-            context.X360[Xbox360Slider.RightTrigger] = context.Steam.RightTrigger;
+            context.X360[Xbox360Slider.LeftTrigger] = context.Steam.LeftTrigger.GetTriggerValue(Settings.Default.TriggerDeadzone);
+            context.X360[Xbox360Slider.RightTrigger] = context.Steam.RightTrigger.GetTriggerValue(Settings.Default.TriggerDeadzone);
             context.X360[Xbox360Button.LeftShoulder] = context.Steam.BtnL1;
             context.X360[Xbox360Button.RightShoulder] = context.Steam.BtnR1;
 

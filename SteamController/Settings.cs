@@ -116,6 +116,14 @@ namespace SteamController
             set { Set("JoystickDeadZone", value); }
         }
 
+        [Browsable(true)]
+        [Description("Resting deadzone for the analog triggers in X360 and DS4 modes. The Valve trigger axis carries a small positive bias at rest; values below this threshold are treated as released before the axis is rescaled onto the target controller range. Enter a number between 0 and 32767. Raise this if the triggers report phantom presses while released. 2000 is a good starting point.")]
+        public short TriggerDeadzone
+        {
+            get { return Get<short>("TriggerDeadZone", 2000); }
+            set { Set("TriggerDeadZone", value); }
+        }
+
         public override string ToString()
         {
             return "";
